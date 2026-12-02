@@ -40,3 +40,12 @@
 @media(max-width:900px){.intention-grid{grid-template-columns:repeat(2,1fr);max-width:650px;gap:14px}}
 @media(max-width:760px){.intention-section{padding:100px 22px 90px}.intention-grid{margin-top:45px}.intention-grid article{padding:20px 16px}.intention-grid h3{font-size:21px}}
 @media(max-width:430px){.intention-section h2{font-size:41px}.intention-grid{grid-template-columns:1fr;gap:10px}.intention-grid article{padding:19px 17px}.intention-number{margin-bottom:14px}.intention-grid h3{font-size:23px}.intention-note{font-size:8px}}
+
+/* A gentle bridge from intention to action */
+.first-step-label{margin-top:22px}
+.wish-modal textarea.first-step-input{height:76px;min-height:76px}
+.first-step-hint{margin:7px 0 23px;color:#7f899b;font-size:9px;line-height:1.7;text-align:left}
+.journal-first-step{margin:11px 0 13px;padding:10px 12px;border-left:1px solid rgba(216,184,120,.55);background:rgba(216,184,120,.045)}
+.journal-first-step>span{display:block;color:var(--gold);font-size:8px;letter-spacing:.13em}
+.journal-first-step p{font:12px/1.6 var(--sans);color:#b6bdca;margin:5px 0 0}
+.lang-ru .first-step-hint,.lang-ru .journal-first-step p{letter-spacing:0;line-height:1.7}
