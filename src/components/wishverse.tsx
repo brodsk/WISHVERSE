@@ -122,7 +122,7 @@ export default function Wishverse() {
   }
   function closeModal() { setModal(false); setSent(false); }
 
-  return <main className="universe-shell">
+  return <main className={`universe-shell lang-${language}`}>
     <div className="ambient ambient-one" /><div className="ambient ambient-two" />
     <div className="star-field" aria-hidden="true">{stars.map((s, i) => <i key={i} style={{ left: s.left + "%", top: s.top + "%", width: s.size, height: s.size, animationDelay: s.delay + "s" }} />)}</div>
     <header className="site-header">
