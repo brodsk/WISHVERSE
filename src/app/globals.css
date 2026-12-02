@@ -16,3 +16,11 @@
 .lang-ru .quiet-button{font-size:8px}
 @media(max-width:760px){.lang-ru .hero h1{font-size:clamp(39px,8.5vw,62px)}}
 @media(max-width:430px){.lang-ru .hero h1{font-size:clamp(34px,9.3vw,42px);line-height:1.06}.lang-ru .quiet-button{font-size:7px;letter-spacing:.06em;padding:9px 8px}.language-switch{min-width:38px;height:32px}}
+
+/* Mobile keeps the journal reachable when the desktop navigation collapses */
+.journal-shortcut{display:none;position:relative;align-items:center;justify-content:center;gap:3px;min-width:34px;height:34px;padding:0 6px;border:1px solid rgba(216,184,120,.2);background:rgba(216,184,120,.04);color:var(--gold2)}
+.journal-shortcut svg{stroke-width:1.5}
+.journal-shortcut .nav-count{font-size:9px;margin:0}
+.modal-close:focus-visible,.journal-shortcut:focus-visible,.language-switch:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
+@media(max-width:760px){.journal-shortcut{display:inline-flex}.header-actions{gap:8px}.site-header .quiet-button{white-space:nowrap}}
+@media(max-width:430px){.header-actions{gap:6px}.journal-shortcut{min-width:31px;height:32px}.language-switch{min-width:34px;padding:0 7px}.site-header .quiet-button{max-width:145px;overflow:hidden;text-overflow:ellipsis}}
