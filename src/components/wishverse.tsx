@@ -41,6 +41,14 @@ const copy = {
     emptyTitle: "Your sky is waiting.", emptyText: "Your first wish will become the first star in your journal.",
     firstWish: "MAKE YOUR FIRST WISH ↗", fulfilled: "FULFILLED", markFulfilled: "MARK AS FULFILLED",
     savedLocally: "SAVED LOCALLY ON THIS DEVICE", close: "Close",
+    intentionNav: "INTENTION", intentionKicker: "A DIFFERENT WAY TO HOLD A WISH",
+    intentionTitle: "Wish without", intentionEm: "holding too tight.",
+    intentionIntro: "A wish can be a direction, not a demand. Give it your attention, but do not let fear or urgency take the wheel.",
+    pendulumTitle: "Notice the pendulums", pendulumText: "In Zeland’s language, pendulums are patterns that pull our attention into endless reaction. Notice what drains you. You do not have to answer every noise.",
+    balanceTitle: "Release excess importance", balanceText: "When one outcome becomes everything, fear grows around it. Let the wish matter without making your whole worth depend on it.",
+    chooseTitle: "Choose your direction", chooseText: "Picture the life you want to move toward. Not every detail needs to be controlled. Keep the direction clear and allow the route to unfold.",
+    stepTitle: "Take one honest step", stepText: "Intention is more than wanting. Give your wish a small action in the real world, then keep moving without forcing the timing.",
+    intentionNote: "WISHVERSE’s own reflection inspired by themes in Reality Transurfing by Vadim Zeland. A philosophy for reflection, not a proven law of the universe.",
   },
   ru: {
     meaningNav: "СМЫСЛ", universeNav: "ВСЕЛЕННАЯ", journalNav: "МОЙ ДНЕВНИК", makeWish: "ЗАГАДАТЬ ЖЕЛАНИЕ",
@@ -69,6 +77,14 @@ const copy = {
     emptyTitle: "Твоё небо ждёт.", emptyText: "Первое желание станет первой звездой в твоём дневнике.",
     firstWish: "ЗАГАДАТЬ ПЕРВОЕ ЖЕЛАНИЕ ↗", fulfilled: "СБЫЛОСЬ", markFulfilled: "ОТМЕТИТЬ КАК СБЫВШЕЕСЯ",
     savedLocally: "СОХРАНЕНО ЛОКАЛЬНО НА ЭТОМ УСТРОЙСТВЕ", close: "Закрыть",
+    intentionNav: "НАМЕРЕНИЕ", intentionKicker: "ДРУГОЙ ВЗГЛЯД НА ЖЕЛАНИЕ",
+    intentionTitle: "Желай, но", intentionEm: "не держись изо всех сил.",
+    intentionIntro: "Желание может быть направлением, а не требованием. Удели ему внимание, но не позволяй страху и тревоге управлять тобой.",
+    pendulumTitle: "Замечай маятники", pendulumText: "В терминологии Зеланда маятники — это модели и коллективные идеи, которые затягивают наше внимание в бесконечные реакции. Замечай, что забирает твои силы. Не на каждый шум нужно отвечать.",
+    balanceTitle: "Сними избыточную важность", balanceText: "Когда один исход становится всем, вокруг него растёт страх. Пусть желание будет важным, но не связывай с ним собственную ценность и всё своё счастье.",
+    chooseTitle: "Выбери направление", chooseText: "Представь жизнь, к которой хочешь приблизиться. Необязательно контролировать каждую деталь. Сохраняй ясное направление и позволь пути постепенно открываться.",
+    stepTitle: "Сделай один настоящий шаг", stepText: "Намерение — это не только хотеть. Подкрепи желание небольшим действием в реальном мире и продолжай путь, не пытаясь силой ускорить всё происходящее.",
+    intentionNote: "Самостоятельное прочтение WISHVERSE, вдохновлённое идеями «Трансерфинга реальности» Вадима Зеланда. Это философия для размышления, а не доказанный закон Вселенной.",
   },
 } as const;
 
@@ -141,7 +157,7 @@ export default function Wishverse() {
     <div className="star-field" aria-hidden="true">{stars.map((s, i) => <i key={i} style={{ left: s.left + "%", top: s.top + "%", width: s.size, height: s.size, animationDelay: s.delay + "s" }} />)}</div>
     <header className="site-header">
       <a className="wordmark" href="#" aria-label="Wishverse home"><span className="brand-mark">✳</span> WISHVERSE</a>
-      <nav className="desktop-nav"><a href="#meaning">{t.meaningNav}</a><a href="#universe">{t.universeNav}</a><button onClick={() => setShowJournal(true)}>{t.journalNav}{wishes.length > 0 && <span className="nav-count">{wishes.length}</span>}</button></nav>
+      <nav className="desktop-nav"><a href="#meaning">{t.meaningNav}</a><a href="#universe">{t.universeNav}</a><a href="#intention">{t.intentionNav}</a><button onClick={() => setShowJournal(true)}>{t.journalNav}{wishes.length > 0 && <span className="nav-count">{wishes.length}</span>}</button></nav>
       <div className="header-actions"><button className="journal-shortcut" onClick={() => setShowJournal(true)} aria-label={t.journalNav}><BookOpen size={15}/>{wishes.length > 0 && <span className="nav-count">{wishes.length}</span>}</button><button className="language-switch" onClick={() => setLanguage((current) => current === "en" ? "ru" : "en")} aria-label={language === "en" ? "Переключить на русский" : "Switch to English"}>{language === "en" ? "RU" : "EN"}</button><button className="quiet-button" onClick={openRitual}>{t.makeWish} <ArrowUpRight size={14}/></button></div>
     </header>
 
@@ -164,6 +180,19 @@ export default function Wishverse() {
       <p>{t.meaningText}</p>
       <div className="meaning-rule"><span>✧</span></div>
       <div className="three-steps"><article><span className="step-number">I</span><Moon/><h3>{t.beStill}</h3><p>{t.beStillText}</p></article><article><span className="step-number">II</span><Stars/><h3>{t.makeWishStep}</h3><p>{t.makeWishText}</p></article><article><span className="step-number">III</span><Sparkles/><h3>{t.letGo}</h3><p>{t.letGoText}</p></article></div>
+    </section>
+
+    <section className="intention-section" id="intention">
+      <div className="section-kicker">{t.intentionKicker}</div>
+      <h2>{t.intentionTitle}<br/><em>{t.intentionEm}</em></h2>
+      <p className="intention-intro">{t.intentionIntro}</p>
+      <div className="intention-grid">
+        <article><span className="intention-number">I</span><h3>{t.pendulumTitle}</h3><p>{t.pendulumText}</p></article>
+        <article><span className="intention-number">II</span><h3>{t.balanceTitle}</h3><p>{t.balanceText}</p></article>
+        <article><span className="intention-number">III</span><h3>{t.chooseTitle}</h3><p>{t.chooseText}</p></article>
+        <article><span className="intention-number">IV</span><h3>{t.stepTitle}</h3><p>{t.stepText}</p></article>
+      </div>
+      <p className="intention-note">{t.intentionNote}</p>
     </section>
 
     <section className="collective-section" id="universe"><div className="collective-glow"/><div className="section-kicker">{t.oneSky}</div><h2>{t.collectiveTitle}<br/><em>{t.collectiveEm}</em></h2><p>{t.collectiveText}</p><div className="constellation-art" aria-hidden="true"><span className="constellation-line line-one"/><span className="constellation-line line-two"/><span className="constellation-line line-three"/>{Array.from({length:18},(_,i)=><i key={i} style={{left:(i*37+9)%94+"%",top:(i*59+12)%84+"%",animationDelay:(i%7)*.4+"s"}}/> )}</div><div className="collective-caption"><span>✦</span> {t.sharedSky} <span>✦</span></div></section>
