@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowDown, ArrowUpRight, Check, LockKeyhole, Moon, Sparkles, Stars, X } from "lucide-react";
+import { ArrowDown, ArrowUpRight, BookOpen, Check, LockKeyhole, Moon, Sparkles, Stars, X } from "lucide-react";
 
 type Language = "en" | "ru";
 type Category = "Love" | "Abundance" | "Family" | "Purpose" | "Adventure" | "Other";
@@ -128,7 +128,7 @@ export default function Wishverse() {
     <header className="site-header">
       <a className="wordmark" href="#" aria-label="Wishverse home"><span className="brand-mark">✳</span> WISHVERSE</a>
       <nav className="desktop-nav"><a href="#meaning">{t.meaningNav}</a><a href="#universe">{t.universeNav}</a><button onClick={() => setShowJournal(true)}>{t.journalNav}{wishes.length > 0 && <span className="nav-count">{wishes.length}</span>}</button></nav>
-      <div className="header-actions"><button className="language-switch" onClick={() => setLanguage((current) => current === "en" ? "ru" : "en")} aria-label={language === "en" ? "Переключить на русский" : "Switch to English"}>{language === "en" ? "RU" : "EN"}</button><button className="quiet-button" onClick={openRitual}>{t.makeWish} <ArrowUpRight size={14}/></button></div>
+      <div className="header-actions"><button className="journal-shortcut" onClick={() => setShowJournal(true)} aria-label={t.journalNav}><BookOpen size={15}/>{wishes.length > 0 && <span className="nav-count">{wishes.length}</span>}</button><button className="language-switch" onClick={() => setLanguage((current) => current === "en" ? "ru" : "en")} aria-label={language === "en" ? "Переключить на русский" : "Switch to English"}>{language === "en" ? "RU" : "EN"}</button><button className="quiet-button" onClick={openRitual}>{t.makeWish} <ArrowUpRight size={14}/></button></div>
     </header>
 
     <section className="hero" id="top">
