@@ -113,6 +113,20 @@ export default function Wishverse() {
     document.documentElement.lang = language;
   }, [wishes, language, storageReady]);
 
+  useEffect(() => {
+    if (!modal && !showJournal) return;
+    function handleEscape(event: KeyboardEvent) {
+      if (event.key !== "Escape") return;
+      if (modal) {
+        setModal(false);
+        setSent(false);
+      }
+      if (showJournal) setShowJournal(false);
+    }
+    window.addEventListener("keydown", handleEscape);
+    return () => window.removeEventListener("keydown", handleEscape);
+  }, [modal, showJournal]);
+
   function openRitual() { setWish(""); setSent(false); setModal(true); }
   function releaseWish() {
     if (!wish.trim()) return;
