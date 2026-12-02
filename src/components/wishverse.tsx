@@ -6,7 +6,7 @@ import { ArrowDown, ArrowUpRight, BookOpen, Check, LockKeyhole, Moon, Sparkles, 
 
 type Language = "en" | "ru";
 type Category = "Love" | "Abundance" | "Family" | "Purpose" | "Adventure" | "Other";
-type Wish = { id: string; text: string; category: Category; createdAt: string; fulfilled: boolean };
+type Wish = { id: string; text: string; category: Category; createdAt: string; fulfilled: boolean; firstStep?: string };
 
 const categories: { name: Category; symbol: string }[] = [
   { name: "Love", symbol: "♡" }, { name: "Abundance", symbol: "✧" }, { name: "Family", symbol: "☾" },
@@ -31,6 +31,7 @@ const copy = {
     momentForYou: "A MOMENT FOR YOURSELF", modalTitle: "What does your", modalEm: "heart wish for?",
     modalIntro: "There is no perfect way to say it. Let the words be yours.",
     yourWish: "YOUR WISH", placeholder: "I wish for...", onlyYou: "ONLY YOU CAN SEE THIS",
+    firstStepLabel: "ONE SMALL STEP", firstStepPlaceholder: "What is one gentle, realistic step you could take?", firstStepHint: "A wish can have room to unfold — this is simply your first step.",
     touches: "WHAT DOES IT TOUCH?", category: { Love: "Love", Abundance: "Abundance", Family: "Family", Purpose: "Purpose", Adventure: "Adventure", Other: "Other" },
     release: "RELEASE YOUR WISH", savedBrowser: "Your wish is saved only in this browser on this device.",
     released: "YOUR WISH HAS BEEN RELEASED", letFind: "Let it find", ownWay: "its own way.",
@@ -67,6 +68,7 @@ const copy = {
     momentForYou: "МИГ ДЛЯ СЕБЯ", modalTitle: "О чём мечтает", modalEm: "твоё сердце?",
     modalIntro: "Не существует идеальных слов. Просто напиши то, что чувствуешь.",
     yourWish: "ТВОЁ ЖЕЛАНИЕ", placeholder: "Я хочу, чтобы...", onlyYou: "ЭТО ВИДИШЬ ТОЛЬКО ТЫ",
+    firstStepLabel: "ОДИН НЕБОЛЬШОЙ ШАГ", firstStepPlaceholder: "Какой небольшой и реальный шаг ты можешь сделать?", firstStepHint: "Пусть у желания будет пространство для своего пути. Это просто твой первый шаг.",
     touches: "ЧЕГО КАСАЕТСЯ ТВОЁ ЖЕЛАНИЕ?", category: { Love: "Любовь", Abundance: "Достаток", Family: "Семья", Purpose: "Призвание", Adventure: "Приключения", Other: "Другое" },
     release: "ОТПУСТИТЬ ЖЕЛАНИЕ", savedBrowser: "Желание сохранится только в этом браузере на этом устройстве.",
     released: "ТВОЁ ЖЕЛАНИЕ ОТПУЩЕНО", letFind: "Пусть оно", ownWay: "найдёт свой путь.",
@@ -94,6 +96,7 @@ export default function Wishverse() {
   const [language, setLanguage] = useState<Language>("en");
   const [modal, setModal] = useState(false);
   const [wish, setWish] = useState("");
+  const [firstStep, setFirstStep] = useState("");
   const [category, setCategory] = useState<Category>("Love");
   const [sent, setSent] = useState(false);
   const [wishes, setWishes] = useState<Wish[]>([]);
@@ -143,10 +146,10 @@ export default function Wishverse() {
     return () => window.removeEventListener("keydown", handleEscape);
   }, [modal, showJournal]);
 
-  function openRitual() { setWish(""); setSent(false); setModal(true); }
+  function openRitual() { setWish(""); setFirstStep(""); setSent(false); setModal(true); }
   function releaseWish() {
     if (!wish.trim()) return;
-    const item: Wish = { id: crypto.randomUUID(), text: wish.trim(), category, createdAt: new Date().toISOString(), fulfilled: false };
+    const item: Wish = { id: crypto.randomUUID(), text: wish.trim(), category, createdAt: new Date().toISOString(), fulfilled: false, firstStep: firstStep.trim() };
     setWishes((current) => [item, ...current]);
     setSent(true);
   }
@@ -201,9 +204,9 @@ export default function Wishverse() {
 
     <AnimatePresence>{modal && <motion.div className="modal-backdrop" initial={{opacity:0}} animate={{opacity:1}} exit={{opacity:0}} onMouseDown={(e)=>{if(e.target===e.currentTarget) closeModal();}}><motion.div className="wish-modal" role="dialog" aria-modal="true" aria-label={t.momentForYou} initial={{opacity:0,y:24,scale:.98}} animate={{opacity:1,y:0,scale:1}} exit={{opacity:0,y:16}} transition={{duration:.35}}>
       <button className="modal-close" onClick={closeModal} aria-label={t.close}><X size={18}/></button>
-      {!sent ? <><div className="modal-symbol">✧</div><div className="section-kicker">{t.momentForYou}</div><h2>{t.modalTitle}<br/><em>{t.modalEm}</em></h2><p className="modal-intro">{t.modalIntro}</p><label className="field-label" htmlFor="wish-text">{t.yourWish}</label><textarea id="wish-text" value={wish} onChange={(e)=>setWish(e.target.value)} maxLength={500} placeholder={t.placeholder} autoFocus/><div className="field-meta"><span>{wish.length}/500</span><span>{t.onlyYou}</span></div><div className="field-label category-label">{t.touches}</div><div className="category-grid">{categories.map((c)=><button key={c.name} className={category===c.name?"category-chip selected":"category-chip"} onClick={()=>setCategory(c.name)}><span>{c.symbol}</span>{t.category[c.name]}</button>)}</div><button className="gold-button modal-submit" disabled={!wish.trim()} onClick={releaseWish}><Sparkles size={15}/> {t.release} <span className="button-arrow">↗</span></button><div className="privacy-note"><LockKeyhole size={12}/> {t.savedBrowser}</div></> : <motion.div className="success-state" initial={{opacity:0}} animate={{opacity:1}}><motion.div className="release-star" initial={{ opacity: 0, scale: .12, y: 76, rotate: -35 }} animate={{ opacity: 1, scale: 1, y: 0, rotate: 0 }} transition={{ type: "spring", stiffness: 78, damping: 11, delay: .12 }}>✧</motion.div><div className="section-kicker">{t.released}</div><h2>{t.letFind}<br/><em>{t.ownWay}</em></h2><p>{t.successText}</p><div className="wish-preview">“{wish}”</div><button className="gold-button" onClick={closeModal}><Check size={15}/> {t.keepMoment}</button><span className="success-footnote">{t.savedDevice}</span></motion.div>}
+      {!sent ? <><div className="modal-symbol">✧</div><div className="section-kicker">{t.momentForYou}</div><h2>{t.modalTitle}<br/><em>{t.modalEm}</em></h2><p className="modal-intro">{t.modalIntro}</p><label className="field-label" htmlFor="wish-text">{t.yourWish}</label><textarea id="wish-text" value={wish} onChange={(e)=>setWish(e.target.value)} maxLength={500} placeholder={t.placeholder} autoFocus/><div className="field-meta"><span>{wish.length}/500</span><span>{t.onlyYou}</span></div><label className="field-label first-step-label" htmlFor="wish-first-step">{t.firstStepLabel}</label><textarea className="first-step-input" id="wish-first-step" value={firstStep} onChange={(e)=>setFirstStep(e.target.value)} maxLength={240} placeholder={t.firstStepPlaceholder}/><div className="first-step-hint">{t.firstStepHint}</div><div className="field-label category-label">{t.touches}</div><div className="category-grid">{categories.map((c)=><button key={c.name} className={category===c.name?"category-chip selected":"category-chip"} onClick={()=>setCategory(c.name)}><span>{c.symbol}</span>{t.category[c.name]}</button>)}</div><button className="gold-button modal-submit" disabled={!wish.trim()} onClick={releaseWish}><Sparkles size={15}/> {t.release} <span className="button-arrow">↗</span></button><div className="privacy-note"><LockKeyhole size={12}/> {t.savedBrowser}</div></> : <motion.div className="success-state" initial={{opacity:0}} animate={{opacity:1}}><motion.div className="release-star" initial={{ opacity: 0, scale: .12, y: 76, rotate: -35 }} animate={{ opacity: 1, scale: 1, y: 0, rotate: 0 }} transition={{ type: "spring", stiffness: 78, damping: 11, delay: .12 }}>✧</motion.div><div className="section-kicker">{t.released}</div><h2>{t.letFind}<br/><em>{t.ownWay}</em></h2><p>{t.successText}</p><div className="wish-preview">“{wish}”</div><button className="gold-button" onClick={closeModal}><Check size={15}/> {t.keepMoment}</button><span className="success-footnote">{t.savedDevice}</span></motion.div>}
     </motion.div></motion.div>}</AnimatePresence>
 
-    <AnimatePresence>{showJournal && <motion.div className="drawer-backdrop" initial={{opacity:0}} animate={{opacity:1}} exit={{opacity:0}} onMouseDown={(e)=>{if(e.target===e.currentTarget)setShowJournal(false);}}><motion.aside className="journal-drawer" role="dialog" aria-modal="true" aria-label={t.journal} initial={{x:"100%"}} animate={{x:0}} exit={{x:"100%"}} transition={{type:"spring",damping:28,stiffness:220}}><div className="drawer-header"><div><div className="section-kicker">{t.privateSpace}</div><h2>{t.journal}</h2></div><button className="modal-close" onClick={()=>setShowJournal(false)} aria-label={t.close}><X/></button></div><p className="drawer-intro">{t.journalIntro}</p>{wishes.length===0?<div className="empty-journal"><div>✧</div><h3>{t.emptyTitle}</h3><p>{t.emptyText}</p><button className="text-link" onClick={()=>{setShowJournal(false);openRitual();}}>{t.firstWish}</button></div>:<div className="journal-list">{wishes.map((w)=><article className="journal-entry" key={w.id}><span className="entry-star">✦</span><div><span className="entry-category">{t.category[w.category]} · {new Date(w.createdAt).toLocaleDateString(language === "ru" ? "ru-RU" : "en-US")}</span><p>{w.text}</p><button className="fulfil-button" onClick={()=>setWishes((all)=>all.map((item)=>item.id===w.id?{...item,fulfilled:!item.fulfilled}:item))}>{w.fulfilled?<><Check size={12}/> {t.fulfilled}</>:t.markFulfilled}</button></div></article>)}</div>}<div className="drawer-foot"><LockKeyhole size={12}/> {t.savedLocally}</div></motion.aside></motion.div>}</AnimatePresence>
+    <AnimatePresence>{showJournal && <motion.div className="drawer-backdrop" initial={{opacity:0}} animate={{opacity:1}} exit={{opacity:0}} onMouseDown={(e)=>{if(e.target===e.currentTarget)setShowJournal(false);}}><motion.aside className="journal-drawer" role="dialog" aria-modal="true" aria-label={t.journal} initial={{x:"100%"}} animate={{x:0}} exit={{x:"100%"}} transition={{type:"spring",damping:28,stiffness:220}}><div className="drawer-header"><div><div className="section-kicker">{t.privateSpace}</div><h2>{t.journal}</h2></div><button className="modal-close" onClick={()=>setShowJournal(false)} aria-label={t.close}><X/></button></div><p className="drawer-intro">{t.journalIntro}</p>{wishes.length===0?<div className="empty-journal"><div>✧</div><h3>{t.emptyTitle}</h3><p>{t.emptyText}</p><button className="text-link" onClick={()=>{setShowJournal(false);openRitual();}}>{t.firstWish}</button></div>:<div className="journal-list">{wishes.map((w)=><article className="journal-entry" key={w.id}><span className="entry-star">✦</span><div><span className="entry-category">{t.category[w.category]} · {new Date(w.createdAt).toLocaleDateString(language === "ru" ? "ru-RU" : "en-US")}</span><p>{w.text}</p>{w.firstStep && <div className="journal-first-step"><span>{t.firstStepLabel}</span><p>{w.firstStep}</p></div>}<button className="fulfil-button" onClick={()=>setWishes((all)=>all.map((item)=>item.id===w.id?{...item,fulfilled:!item.fulfilled}:item))}>{w.fulfilled?<><Check size={12}/> {t.fulfilled}</>:t.markFulfilled}</button></div></article>)}</div>}<div className="drawer-foot"><LockKeyhole size={12}/> {t.savedLocally}</div></motion.aside></motion.div>}</AnimatePresence>
   </main>;
 }
