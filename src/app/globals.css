@@ -24,3 +24,19 @@
 .modal-close:focus-visible,.journal-shortcut:focus-visible,.language-switch:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
 @media(max-width:760px){.journal-shortcut{display:inline-flex}.header-actions{gap:8px}.site-header .quiet-button{white-space:nowrap}}
 @media(max-width:430px){.header-actions{gap:6px}.journal-shortcut{min-width:31px;height:32px}.language-switch{min-width:34px;padding:0 7px}.site-header .quiet-button{max-width:145px;overflow:hidden;text-overflow:ellipsis}}
+
+/* Intention philosophy section */
+.intention-section{position:relative;padding:125px 24px 115px;text-align:center;background:linear-gradient(180deg,#0b1020 0%,#101629 50%,#0b1020 100%);border-top:1px solid rgba(216,184,120,.08);border-bottom:1px solid rgba(216,184,120,.08)}
+.intention-section h2{font:clamp(42px,5vw,63px)/1.08 var(--serif);font-weight:400;margin:25px 0 18px}
+.intention-intro{max-width:530px;margin:0 auto;color:#a0a5b4;font-size:13px;line-height:2}
+.intention-grid{max-width:960px;margin:65px auto 0;display:grid;grid-template-columns:repeat(4,1fr);gap:22px;text-align:left}
+.intention-grid article{position:relative;padding:25px 20px 22px;border-top:1px solid rgba(216,184,120,.3);background:linear-gradient(180deg,rgba(216,184,120,.045),transparent 80%)}
+.intention-number{display:block;color:var(--gold);font:13px var(--serif);margin-bottom:25px}
+.intention-grid h3{font:23px/1.15 var(--serif);font-weight:400;color:#eee7d9;margin-bottom:12px}
+.intention-grid p{font-size:11px;line-height:1.9;color:#9da4b4;margin:0}
+.intention-note{max-width:670px;margin:38px auto 0;color:#737d91;font-size:9px;line-height:1.8;letter-spacing:.035em}
+.lang-ru .intention-intro,.lang-ru .intention-grid p,.lang-ru .intention-note{letter-spacing:0;line-height:1.9}
+.lang-ru .intention-grid h3{font-size:21px}
+@media(max-width:900px){.intention-grid{grid-template-columns:repeat(2,1fr);max-width:650px;gap:14px}}
+@media(max-width:760px){.intention-section{padding:100px 22px 90px}.intention-grid{margin-top:45px}.intention-grid article{padding:20px 16px}.intention-grid h3{font-size:21px}}
+@media(max-width:430px){.intention-section h2{font-size:41px}.intention-grid{grid-template-columns:1fr;gap:10px}.intention-grid article{padding:19px 17px}.intention-number{margin-bottom:14px}.intention-grid h3{font-size:23px}.intention-note{font-size:8px}}
